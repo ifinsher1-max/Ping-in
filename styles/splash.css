@@ -1,0 +1,50 @@
+﻿.splash-screen {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, #1a0f2e 0%, var(--bg-deep) 70%);
+}
+.splash-content { text-align: center; }
+.splash-title {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: splashIn 0.9s ease-out;
+}
+.splash-slogan {
+  margin-top: 12px;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: splashIn 0.9s ease-out 0.2s both;
+}
+@keyframes splashIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.splash-screen.fade-out { animation: splashOut 0.5s ease forwards; }
+@keyframes splashOut { to { opacity: 0; visibility: hidden; } }
+
+.skeleton-screen {
+  position: fixed; inset: 0; z-index: 900;
+  display: grid; grid-template-columns: 240px 1fr;
+  padding: 48px 16px 16px;
+  gap: 16px;
+  background: var(--bg-deep);
+}
+.sk-sidebar, .sk-header, .sk-card {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+  border-radius: var(--radius);
+}
+.sk-sidebar { height: 100%; }
+.sk-main { display: flex; flex-direction: column; gap: 16px; }
+.sk-header { height: 56px; }
+.sk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; flex: 1; }
+.sk-card { min-height: 140px; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }

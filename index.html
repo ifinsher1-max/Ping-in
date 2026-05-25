@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' file: https://*.steamstatic.com https://*.akamai.steamstatic.com https://cdn.cloudflare.steamstatic.com https://shared.fastly.steamstatic.com;" />
+  <title>Ping In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/splash.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/games.css" />
+  <link rel="stylesheet" href="styles/settings.css" />
+</head>
+<body>
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-content">
+      <h1 class="splash-title">Ping In</h1>
+      <p class="splash-slogan">Your Game, Your Rules.</p>
+    </div>
+  </div>
+
+  <div id="skeleton-screen" class="skeleton-screen hidden">
+    <div class="sk-sidebar"></div>
+    <div class="sk-main">
+      <div class="sk-header"></div>
+      <div class="sk-grid">
+        <div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div>
+        <div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="bg-mesh"></div>
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <header class="titlebar" id="titlebar">
+      <div class="titlebar-drag">
+        <span class="titlebar-brand">Ping In</span>
+      </div>
+      <div class="window-controls">
+        <button class="win-btn" id="btn-minimize" aria-label="Minimize"><span>&#8722;</span></button>
+        <button class="win-btn" id="btn-maximize" aria-label="Maximize"><span id="max-icon">&#9633;</span></button>
+        <button class="win-btn win-btn-close" id="btn-close" aria-label="Close"><span>&#10005;</span></button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <nav class="sidebar glass-panel">
+        <div class="sidebar-brand">
+          <div class="logo-mark">P</div>
+          <div>
+            <h1 class="app-title">Ping In</h1>
+            <p class="app-slogan">Your Game, Your Rules.</p>
+          </div>
+        </div>
+        <ul class="nav-list">
+          <li><button class="nav-item active" data-view="home">Home</button></li>
+          <li><button class="nav-item" data-view="my-games">My Games</button></li>
+          <li><button class="nav-item" data-view="settings">Settings</button></li>
+        </ul>
+      </nav>
+
+      <main class="content-area">
+        <section class="view view-active" id="view-home" data-view="home">
+          <header class="view-header">
+            <div>
+              <p class="view-eyebrow">Catalog</p>
+              <h2 class="view-title">Supported Games</h2>
+            </div>
+            <div class="search-wrap glass-inset">
+              <input type="search" id="catalog-search" placeholder="Search games..." aria-label="Search games" />
+            </div>
+          </header>
+          <div class="filter-bar" id="catalog-filters">
+            <button class="filter-chip active" data-filter="all">All</button>
+            <button class="filter-chip" data-filter="coming_soon">Coming Soon</button>
+            <button class="filter-chip" data-filter="unavailable">Unavailable</button>
+          </div>
+          <div class="game-grid" id="catalog-grid"></div>
+        </section>
+
+        <section class="view" id="view-my-games" data-view="my-games">
+          <header class="view-header">
+            <div>
+              <p class="view-eyebrow">Steam</p>
+              <h2 class="view-title">My Games</h2>
+            </div>
+            <button class="btn-secondary glass-btn" id="steam-refresh">Refresh</button>
+          </header>
+          <div id="steam-status" class="steam-status"></div>
+          <div class="game-grid" id="steam-grid"></div>
+        </section>
+
+        <section class="view" id="view-settings" data-view="settings">
+          <header class="view-header">
+            <div>
+              <p class="view-eyebrow">Configuration</p>
+              <h2 class="view-title">Settings</h2>
+            </div>
+          </header>
+          <div class="settings-panel glass-panel">
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>Language</span>
+                <span class="setting-hint">More languages coming soon</span>
+              </div>
+              <select class="setting-select" id="setting-language" disabled>
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">
+                <span>Enable animations</span>
+                <span class="setting-hint">Splash and UI transitions</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="setting-animations" checked />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="about-block">
+              <h3>About Ping In</h3>
+              <p class="about-version">Version 1.0.0</p>
+              <p class="about-slogan">Your Game, Your Rules.</p>
+              <p class="about-credits">Credits and legal information coming soon.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="game-detail" class="game-detail hidden" role="dialog" aria-modal="true" aria-labelledby="detail-game-name">
+    <div class="detail-backdrop" id="detail-backdrop"></div>
+    <div class="detail-panel glass-panel">
+      <button class="detail-close" id="detail-close" aria-label="Close">&times;</button>
+      <div class="detail-cover-wrap">
+        <img id="detail-cover" alt="" />
+      </div>
+      <div class="detail-body">
+        <span id="detail-status-badge" class="status-badge"></span>
+        <h2 id="detail-game-name"></h2>
+        <p id="detail-description"></p>
+        <section class="mod-section glass-inset">
+          <h3>Mod Menu</h3>
+          <p class="mod-unavailable-msg" id="mod-unavailable-msg">Mod menu is not available for this game yet.</p>
+          <button class="btn-primary" id="btn-install-mod" disabled>Install Mod Menu</button>
+          <p class="mod-hint">When available, Ping In will install or remove the mod menu. You control the mod inside the game.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/navigation.js"></script>
+  <script src="js/mod-ui.js"></script>
+  <script src="js/splash.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/game-detail.js"></script>
+  <script src="js/my-games.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

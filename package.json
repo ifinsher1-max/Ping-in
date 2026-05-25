@@ -1,0 +1,25 @@
+{
+  "name": "ping-in",
+  "version": "1.0.0",
+  "description": "Ping In — Your Game, Your Rules.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.pingin.app",
+    "productName": "Ping In",
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    }
+  }
+}
